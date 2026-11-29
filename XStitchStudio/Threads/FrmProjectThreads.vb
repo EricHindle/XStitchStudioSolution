@@ -55,12 +55,10 @@ Public Class FrmProjectThreads
     Private Sub BtnClose_Click(sender As Object, e As EventArgs) Handles BtnClose.Click
         Close()
     End Sub
-
     Private Sub FrmProject_FormClosing(sender As Object, e As FormClosingEventArgs) Handles Me.FormClosing
         LogUtil.LogInfo("Closing", MyBase.Name)
         SaveFormLayout()
     End Sub
-
     Private Sub DgvProjects_SelectionChanged(sender As Object, e As EventArgs) Handles DgvProjects.SelectionChanged
         If Not isLoading Then
             If DgvProjects.SelectedRows.Count = 1 Then
@@ -76,6 +74,109 @@ Public Class FrmProjectThreads
             End If
             LoadThreadList()
             LoadBeadList()
+        End If
+    End Sub
+    Private Sub BtnGenerateCards_Click(sender As Object, e As EventArgs) Handles BtnGenerateCards.Click
+        If _selectedProject Is Nothing OrElse Not _selectedProject.IsLoaded Then
+            LogUtil.ShowStatus("No project selected", LblStatus, False, MyBase.Name, True)
+        Else
+            Using _print As New FrmBuildThreadCards
+                LogUtil.Info("Opening Build Cards Form", MyBase.Name)
+                _print.SelectedProject = _selectedProject
+                _print.ShowDialog()
+            End Using
+            LoadThreadList()
+        End If
+    End Sub
+    'Private Sub BtnAddThreads_Click(sender As Object, e As EventArgs) Handles BtnAddThreads.Click
+    '    LogUtil.Info("Opening Threads form", MyBase.Name)
+    '    Using _threads As New FrmThread
+    '        _threads.ShowDialog()
+    '    End Using
+    'End Sub
+    Private Sub TxtNumber_TextChanged(sender As Object, e As EventArgs) Handles TxtNumber.TextChanged
+        If Not String.IsNullOrWhiteSpace(TxtNumber.Text) Then
+            SelectThreadInList(DgvThreads, threadNo.Name, TxtNumber.Text)
+        End If
+    End Sub
+    Private Sub ChkShowStock_CheckedChanged(sender As Object, e As EventArgs) Handles ChkShowStock.CheckedChanged
+        isShowStock = ChkShowStock.Checked
+        If Not isLoading Then
+            LoadThreadList()
+            LoadBeadList()
+        End If
+    End Sub
+    Private Sub BtnPaletteList_Click(sender As Object, e As EventArgs) Handles BtnPaletteList.Click
+        Dim _threadText As New StringBuilder
+        Dim _threadList As List(Of Thread) = FindThreadsForProject(_selectedProject.ProjectId)
+        _threadList.Sort(Function(x As Thread, y As Thread) x.SortNumber.CompareTo(y.SortNumber))
+        For Each oThread As Thread In _threadList
+            _threadText.Append(oThread.ThreadNo).Append(",")
+        Next
+        TxtPaletteList.Text = _threadText.ToString.Trim(",")
+    End Sub
+    Private Sub BtnCopy_Click(sender As Object, e As EventArgs) Handles BtnCopy.Click
+        If Not String.IsNullOrEmpty(TxtPaletteList.Text) Then
+            My.Computer.Clipboard.SetText(TxtPaletteList.Text)
+        Else
+            My.Computer.Clipboard.Clear()
+        End If
+    End Sub
+    Private Sub BtnPaste_Click(sender As Object, e As EventArgs) Handles BtnPaste.Click
+        TxtPaletteList.Text = My.Computer.Clipboard.GetText()
+    End Sub
+    Private Sub BtnSelAll_Click(sender As Object, e As EventArgs) Handles BtnSelAll.Click
+        SetAllThreadSelections(True)
+    End Sub
+    Private Sub BtnLoadThreadList_Click(sender As Object, e As EventArgs) Handles BtnLoadThreadList.Click
+        Dim _importThreads As List(Of Thread) = CreateListOfThreadsFromThreadList()
+    End Sub
+    Private Sub BtnAssignSymbols_Click(sender As Object, e As EventArgs) Handles BtnAssignSymbols.Click
+        Using _symbols As New FrmThreadSymbols
+            _symbols.SelectedProject = _selectedProject
+            _symbols.ShowDialog()
+        End Using
+    End Sub
+    Private Sub BtnLoadPalette_Click(sender As Object, e As EventArgs) Handles BtnLoadPalette.Click
+        If CbPalettes.SelectedIndex >= 0 Then
+            Dim _threads As List(Of PaletteThread) = FindPaletteThreadsByPaletteId(CbPalettes.SelectedValue)
+            If _threads IsNot Nothing AndAlso _threads.Count > 0 Then
+                If MsgBox("Existing project palette will be replaced. OK to continue?", MsgBoxStyle.Question Or MsgBoxStyle.YesNo, "Confirm") = MsgBoxResult.Yes Then
+                    RemoveProjectThreadsForProject(_selectedProject.ProjectId)
+                    RemoveProjectBeadsForProject(_selectedProject.ProjectId)
+                    SetAllThreadSelections(False)
+                    SetAllBeadSelections(False)
+                    For Each oPaletteThread As PaletteThread In _threads
+                        If oPaletteThread.IsBead Then
+                            AddNewProjectBead(_selectedProject.ProjectId, oPaletteThread)
+                            SelectBeadInTable(DgvBeads, oPaletteThread.Thread.ThreadNo)
+                        Else
+                            AddNewProjectThread(_selectedProject.ProjectId, oPaletteThread)
+                            SelectThreadInTable(DgvThreads, oPaletteThread.Thread.ThreadNo)
+                        End If
+                    Next
+                End If
+            Else
+                LogUtil.ShowStatus("No threads in palette", LblStatus, True)
+            End If
+        Else
+            LogUtil.ShowStatus("No palette selected", LblStatus, True)
+        End If
+    End Sub
+    Private Sub BtnStorePalette_Click(sender As Object, e As EventArgs) Handles BtnStorePalette.Click
+        StorePalette()
+        FillPaletteList(CbPalettes)
+    End Sub
+    Private Sub BtnClear_Click(sender As Object, e As EventArgs) Handles BtnClear.Click
+        SetAllThreadSelections(False)
+        SetAllBeadSelections(False)
+    End Sub
+    Private Sub BtnUpdate_Click(sender As Object, e As EventArgs) Handles BtnUpdate.Click
+        LogUtil.ShowStatus("Updating Project Threads", LblStatus, True, MyBase.Name, False)
+        If _selectedProject Is Nothing OrElse Not _selectedProject.IsLoaded Then
+            LogUtil.ShowStatus("No project selected", LblStatus, False, MyBase.Name, True)
+        Else
+            ApplyThreadListChanges()
         End If
     End Sub
 
@@ -130,7 +231,6 @@ Public Class FrmProjectThreads
     Private Sub ClearProjectForm()
         DgvProjects.ClearSelection()
     End Sub
-
     Private Sub LoadThreadList()
         LogUtil.LogInfo("Load ProjectThread list", MyBase.Name)
         Dim _paletteThreadList As List(Of Thread) = FindThreadsForProject(_selectedProject.ProjectId)
@@ -184,11 +284,6 @@ Public Class FrmProjectThreads
         oRow.Cells(projectId.Name).Value = oProject.ProjectId
         oRow.Cells(projectName.Name).Value = oProject.ProjectName
     End Sub
-
-    Private Sub BtnClear_Click(sender As Object, e As EventArgs) Handles BtnClear.Click
-        SetAllThreadSelections(False)
-        SetAllBeadSelections(False)
-    End Sub
     Private Sub SetAllThreadSelections(pIsSelected As Boolean)
         For Each oRow As DataGridViewRow In DgvThreads.Rows
             Dim _ChkCell As DataGridViewCheckBoxCell = oRow.Cells(threadselected.Name)
@@ -201,15 +296,6 @@ Public Class FrmProjectThreads
             _ChkCell.Value = pIsSelected
         Next
     End Sub
-    Private Sub BtnUpdate_Click(sender As Object, e As EventArgs) Handles BtnUpdate.Click
-        LogUtil.ShowStatus("Updating Project Threads", LblStatus, True, MyBase.Name, False)
-        If _selectedProject Is Nothing OrElse Not _selectedProject.IsLoaded Then
-            LogUtil.ShowStatus("No project selected", LblStatus, False, MyBase.Name, True)
-        Else
-            ApplyThreadListChanges()
-        End If
-    End Sub
-
     Private Sub UpdateThreadList()
         Dim _usedThreadsBefore As List(Of Thread) = FindThreadsForProject(_selectedProject.ProjectId)
         Dim _usedThreadsAfter As New List(Of Thread)
@@ -298,71 +384,6 @@ Public Class FrmProjectThreads
             End If
         Next
     End Sub
-
-    Private Sub BtnGenerateCards_Click(sender As Object, e As EventArgs) Handles BtnGenerateCards.Click
-        If _selectedProject Is Nothing OrElse Not _selectedProject.IsLoaded Then
-            LogUtil.ShowStatus("No project selected", LblStatus, False, MyBase.Name, True)
-        Else
-            Using _print As New FrmBuildThreadCards
-                LogUtil.Info("Opening Build Cards Form", MyBase.Name)
-                _print.SelectedProject = _selectedProject
-                _print.ShowDialog()
-            End Using
-            LoadThreadList()
-        End If
-    End Sub
-
-    'Private Sub BtnAddThreads_Click(sender As Object, e As EventArgs) Handles BtnAddThreads.Click
-    '    LogUtil.Info("Opening Threads form", MyBase.Name)
-    '    Using _threads As New FrmThread
-    '        _threads.ShowDialog()
-    '    End Using
-    'End Sub
-
-    Private Sub TxtNumber_TextChanged(sender As Object, e As EventArgs) Handles TxtNumber.TextChanged
-        If Not String.IsNullOrWhiteSpace(TxtNumber.Text) Then
-            SelectThreadInList(DgvThreads, ThreadNo.Name, TxtNumber.Text)
-        End If
-    End Sub
-
-    Private Sub ChkShowStock_CheckedChanged(sender As Object, e As EventArgs) Handles ChkShowStock.CheckedChanged
-        isShowStock = ChkShowStock.Checked
-        If Not isLoading Then
-            LoadThreadList()
-            LoadBeadList()
-        End If
-    End Sub
-
-    Private Sub BtnPaletteList_Click(sender As Object, e As EventArgs) Handles BtnPaletteList.Click
-        Dim _threadText As New StringBuilder
-        Dim _threadList As List(Of Thread) = FindThreadsForProject(_selectedProject.ProjectId)
-        _threadList.Sort(Function(x As Thread, y As Thread) x.SortNumber.CompareTo(y.SortNumber))
-        For Each oThread As Thread In _threadList
-            _threadText.Append(oThread.ThreadNo).Append(",")
-        Next
-        TxtPaletteList.Text = _threadText.ToString.Trim(",")
-    End Sub
-
-    Private Sub BtnCopy_Click(sender As Object, e As EventArgs) Handles BtnCopy.Click
-        If Not String.IsNullOrEmpty(TxtPaletteList.Text) Then
-            My.Computer.Clipboard.SetText(TxtPaletteList.Text)
-        Else
-            My.Computer.Clipboard.Clear()
-        End If
-    End Sub
-
-    Private Sub BtnPaste_Click(sender As Object, e As EventArgs) Handles BtnPaste.Click
-        TxtPaletteList.Text = My.Computer.Clipboard.GetText()
-    End Sub
-
-    Private Sub BtnSelAll_Click(sender As Object, e As EventArgs) Handles BtnSelAll.Click
-        SetAllThreadSelections(True)
-    End Sub
-
-    Private Sub BtnLoadThreadList_Click(sender As Object, e As EventArgs) Handles BtnLoadThreadList.Click
-        Dim _importThreads As List(Of Thread) = CreateListOfThreadsFromThreadList()
-    End Sub
-
     Private Function CreateListOfThreadsFromThreadList() As List(Of Thread)
         Dim _threads As New List(Of Thread)
         Dim _numberList As String() = TxtPaletteList.Text.Split(",")
@@ -395,45 +416,10 @@ Public Class FrmProjectThreads
             MsgBox("Bead " & pBeadNo & " not found", MsgBoxStyle.Information, "Missing bead")
         End If
     End Sub
-    Private Sub BtnAssignSymbols_Click(sender As Object, e As EventArgs) Handles BtnAssignSymbols.Click
-        Using _symbols As New FrmThreadSymbols
-            _symbols.SelectedProject = _selectedProject
-            _symbols.ShowDialog()
-        End Using
-    End Sub
-
-    Private Sub BtnLoadPalette_Click(sender As Object, e As EventArgs) Handles BtnLoadPalette.Click
-        If CbPalettes.SelectedIndex >= 0 Then
-            Dim _threads As List(Of PaletteThread) = FindPaletteThreadsByPaletteId(CbPalettes.SelectedValue)
-            If _threads IsNot Nothing AndAlso _threads.Count > 0 Then
-                If MsgBox("Existing project palette will be replaced. OK to continue?", MsgBoxStyle.Question Or MsgBoxStyle.YesNo, "Confirm") = MsgBoxResult.Yes Then
-                    SetAllThreadSelections(False)
-                    SetAllBeadSelections(False)
-                    For Each oThread As PaletteThread In _threads
-                        If oThread.IsBead Then
-                            SelectBeadInTable(DgvBeads, oThread.Thread.ThreadNo)
-                        Else
-                            SelectThreadInTable(DgvThreads, oThread.Thread.ThreadNo)
-                        End If
-                    Next
-                    ApplyThreadListChanges()
-                End If
-            Else
-                LogUtil.ShowStatus("No threads in palette", LblStatus, True)
-            End If
-        Else
-            LogUtil.ShowStatus("No palette selected", LblStatus, True)
-        End If
-    End Sub
-
-    Private Sub BtnStorePalette_Click(sender As Object, e As EventArgs) Handles BtnStorePalette.Click
-        StorePalette()
-        FillPaletteList(CbPalettes)
-    End Sub
     Private Sub StorePalette()
         ApplyThreadListChanges()
-        Dim _paletteThreadList As List(Of Thread) = FindThreadsForProject(_selectedProject.ProjectId)
-        Dim _paletteBeadList As List(Of Bead) = FindBeadsForProject(_selectedProject.ProjectId)
+        Dim _paletteThreadList As List(Of ProjectThread) = FindProjectThreadsForProject(_selectedProject.ProjectId)
+        Dim _paletteBeadList As List(Of ProjectBead) = FindProjectBeadsForProject(_selectedProject.ProjectId)
         CreatePalette(_selectedProject.ProjectName, _paletteThreadList, _paletteBeadList, LblStatus)
     End Sub
     Private Sub ApplyThreadListChanges()

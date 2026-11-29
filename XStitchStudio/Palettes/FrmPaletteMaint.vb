@@ -186,7 +186,6 @@ Class FrmPaletteMaint
         LoadPaletteList(DgvPalettes, MyBase.Name)
         LogUtil.ShowStatus("Palette added", LblStatus, MyBase.Name)
     End Sub
-
     Private Function AddPalette(pName As String) As Integer
         Dim _paletteId As Integer = AddNewPalette(pName.Trim)
         Dim _paletteThreadList As List(Of PaletteThread) = CreateThreadlist(_paletteId)
@@ -195,7 +194,6 @@ Class FrmPaletteMaint
         Next
         Return _paletteId
     End Function
-
     Private Function CreateThreadlist(pPaletteId As Integer) As List(Of PaletteThread)
         Dim _threadList As New List(Of PaletteThread)
         For Each oRow As DataGridViewRow In DgvPaletteThreads.Rows

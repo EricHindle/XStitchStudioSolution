@@ -42,6 +42,20 @@ Namespace Domain.Builders
             End If
             Return Me
         End Function
+        Public Function StartingWith(ByRef pProjectId As Integer, ByRef pThread As PaletteThread) As ProjectThreadBuilder
+            StartingWithNothing()
+            If pThread IsNot Nothing Then
+                With pThread
+                    _projectId = pProjectId
+                    _threadId = .ThreadId
+                    _doubleThreadSymbolId = .SymbolId
+                    _singleThreadSymbolId = .SymbolId
+                    _isUsed = False
+                End With
+            End If
+            Return Me
+        End Function
+
         Public Function StartingWith(ByRef oRow As ProjectThreadsRow) As ProjectThreadBuilder
             StartingWithNothing()
             If oRow IsNot Nothing Then

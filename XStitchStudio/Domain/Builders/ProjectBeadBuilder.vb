@@ -5,6 +5,7 @@
 ' Author Eric Hindle
 '
 
+Imports System.Runtime.InteropServices
 Imports XStitchStudio.Domain.Objects
 Imports XStitchStudio.MyStitchDataSet
 Namespace Domain.Builders
@@ -32,6 +33,17 @@ Namespace Domain.Builders
                     _projectId = .ProjectId
                     _BeadId = .BeadId
                     _isUsed = .IsUsed
+                End With
+            End If
+            Return Me
+        End Function
+        Public Function StartingWith(ByRef pProjectId As Integer, ByRef pThread As PaletteThread) As ProjectBeadBuilder
+            StartingWithNothing()
+            If pThread IsNot Nothing Then
+                With pThread
+                    _projectId = pProjectId
+                    _beadId = .ThreadId
+                    _isUsed = False
                 End With
             End If
             Return Me

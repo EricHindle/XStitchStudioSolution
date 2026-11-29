@@ -636,13 +636,21 @@ Namespace Domain
             Return oProjectThreadCollection
         End Function
         Public Function FindThreadsForProject(pProjectId As Integer) As List(Of Thread)
+            Dim oProjectThreadList As List(Of ProjectThread) = FindProjectThreadsForProject(pProjectId)
             Dim oThreadList As New List(Of Thread)
+            For Each oProjectThread As ProjectThread In oProjectThreadList
+                oThreadList.Add(oProjectThread.Thread)
+            Next
+            Return oThreadList
+        End Function
+        Public Function FindProjectThreadsForProject(pProjectId As Integer) As List(Of ProjectThread)
+            Dim oThreadList As New List(Of ProjectThread)
             Try
                 Dim oThreadRows = From Thread In oProjectThreadDataTable.AsEnumerable()
                                   Select Thread
                                   Where Thread.project_id = pProjectId
                 For Each oRow As ProjectThreadsRow In oThreadRows
-                    oThreadList.Add(FindThreadById(oRow.thread_id))
+                    oThreadList.Add(ProjectThreadBuilder.AProjectThread.StartingWith(oRow).Build)
                 Next
             Catch ex As Exception
                 LogUtil.DisplayException(ex, PROJECT_THREAD_TABLE, MethodBase.GetCurrentMethod.Name)
@@ -681,6 +689,15 @@ Namespace Domain
             Else
                 LogUtil.Problem("Trying to add null project thread", MethodBase.GetCurrentMethod.Name)
                 isOK = False
+            End If
+            Return isOK
+        End Function
+        Public Function AddNewProjectThread(pProjectId As Integer, pPaletteThread As PaletteThread) As Boolean
+            LogUtil.Debug("Adding new project thread", MethodBase.GetCurrentMethod.Name)
+            Dim isOK As Boolean = True
+            If pPaletteThread IsNot Nothing Then
+                Dim oProjectThread As ProjectThread = ProjectThreadBuilder.AProjectThread.StartingWith(pProjectId, pPaletteThread).Build
+                isOK = AddNewProjectThread(oProjectThread)
             End If
             Return isOK
         End Function
@@ -1492,19 +1509,28 @@ Namespace Domain
             Return oProjectBeadCollection
         End Function
         Public Function FindBeadsForProject(pProjectId As Integer) As List(Of Bead)
+            Dim oProjectBeadList As List(Of ProjectBead) = FindProjectBeadsForProject(pProjectId)
             Dim oBeadList As New List(Of Bead)
+            For Each oProjectBead As ProjectBead In oProjectBeadList
+                oBeadList.Add(oProjectBead.Bead)
+            Next
+            Return oBeadList
+        End Function
+        Public Function FindProjectBeadsForProject(pProjectId As Integer) As List(Of ProjectBead)
+            Dim oBeadList As New List(Of ProjectBead)
             Try
                 Dim oBeadRows = From Bead In oProjectBeadDataTable.AsEnumerable()
                                 Select Bead
                                 Where Bead.project_id = pProjectId
                 For Each oRow As ProjectBeadsRow In oBeadRows
-                    oBeadList.Add(FindBeadById(oRow.bead_id))
+                    oBeadList.Add(ProjectBeadBuilder.AProjectBead.StartingWith(oRow).Build)
                 Next
             Catch ex As Exception
                 LogUtil.DisplayException(ex, PROJECT_BEAD_TABLE, MethodBase.GetCurrentMethod.Name)
             End Try
             Return oBeadList
         End Function
+
         Public Function FindUsedBeadsForProject(pProjectId As Integer, pIsUsed As Boolean) As List(Of Integer)
             Dim _list As New List(Of Integer)
             Try
@@ -1537,6 +1563,15 @@ Namespace Domain
             Else
                 LogUtil.Problem("Trying to add null project Bead", MethodBase.GetCurrentMethod.Name)
                 isOK = False
+            End If
+            Return isOK
+        End Function
+        Public Function AddNewProjectBead(pProjectId As Integer, pPaletteThread As PaletteThread) As Boolean
+            LogUtil.Debug("Adding new project thread", MethodBase.GetCurrentMethod.Name)
+            Dim isOK As Boolean = True
+            If pPaletteThread IsNot Nothing Then
+                Dim oProjectBead As ProjectBead = ProjectBeadBuilder.AProjectBead.StartingWith(pProjectId, pPaletteThread).Build
+                isOK = AddNewProjectBead(oProjectBead)
             End If
             Return isOK
         End Function

@@ -35,7 +35,7 @@ Module ModPalettes
         Next
         Return _index
     End Function
-    Public Sub CreatePalette(pProjectName As String, pPaletteThreadList As List(Of Thread), pPaletteBeadList As List(Of Bead), pStatus As ToolStripStatusLabel)
+    Public Sub CreatePalette(pProjectName As String, pPaletteThreadList As List(Of ProjectThread), pPaletteBeadList As List(Of ProjectBead), pStatus As ToolStripStatusLabel)
         If pPaletteThreadList.Count > 0 OrElse pPaletteBeadList.Count > 0 Then
             Dim _name As String = GetPaletteName(pProjectName)
             If Not String.IsNullOrEmpty(_name) Then
@@ -48,22 +48,25 @@ Module ModPalettes
         Else
             LogUtil.ShowStatus("No threads selected. Palette not added.", pStatus, True)
         End If
-
     End Sub
-    Public Sub AddPalette(pName As String, pPaletteThreadList As List(Of Thread), pPaletteBeadList As List(Of Bead))
+    Public Sub AddPalette(pName As String, pPaletteThreadList As List(Of ProjectThread), pPaletteBeadList As List(Of ProjectBead))
         Dim _paletteId As Integer = AddNewPalette(pName.Trim)
-        For Each oThread In pPaletteThreadList
+        For Each oThread As ProjectThread In pPaletteThreadList
+            Dim _symbolId As Integer = If(oThread.DoubleThreadSymbolId > 0, oThread.DoubleThreadSymbolId, oThread.SingleThreadSymbolId)
             Dim _paletteThread As PaletteThread = PaletteThreadBuilder.APaletteThread.StartingWithNothing _
                                     .WithThreadId(oThread.ThreadId) _
                                     .WithPaletteId(_paletteId) _
+                                    .WithSymbolId(_symbolId) _
                                     .WithIsBead(False) _
                                     .Build
             AddNewPaletteThread(_paletteThread)
         Next
-        For Each obead As Bead In pPaletteBeadList
+        For Each obead As ProjectBead In pPaletteBeadList
+            Dim _symbolId As Integer = If(obead.DoubleThreadSymbolId > 0, obead.DoubleThreadSymbolId, obead.SingleThreadSymbolId)
             Dim _paletteThread As PaletteThread = PaletteThreadBuilder.APaletteThread.StartingWithNothing _
                                     .WithThreadId(obead.ThreadId) _
                                     .WithPaletteId(_paletteId) _
+                                    .WithSymbolId(_symbolId) _
                                     .WithIsBead(True) _
                                     .Build
             AddNewPaletteThread(_paletteThread)
