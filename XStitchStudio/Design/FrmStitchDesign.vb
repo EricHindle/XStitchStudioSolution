@@ -324,15 +324,22 @@ Public Class FrmStitchDesign
                     Dim _projectThread As ProjectThread = _stitch.ProjThread
                     If _projectThread IsNot Nothing Then
                         For Each _blockstitch As BlockStitch In oProjectDesign.BlockStitches
-                            If _blockstitch.ProjThread.ThreadId = _projectThread.ThreadId Then
-                                AddToCurrentUndoList(BlockStitchBuilder.ABlockStitch.StartingWith(_blockstitch).Build(), UndoAction.ChangeThread, oCurrentThread)
+                            Dim isBlockChanged As Boolean = False
+                            Dim _newQuarters As New List(Of BlockStitchQuarter)
+                            For Each _quartr As BlockStitchQuarter In _blockstitch.Quarters
+                                Dim _newQtr As BlockStitchQuarterBuilder = BlockStitchQuarterBuilder.ABlockStitchQuarter.StartingWith(_quartr)
+                                If _quartr.ThreadId = _projectThread.ThreadId Then
+                                    _newQtr.WithThreadId(oCurrentThread.ThreadId)
+                                    isBlockChanged = True
+                                End If
+                                _newQuarters.Add(_newQtr.Build)
+                            Next
+                            If isBlockChanged Then
+                                AddToCurrentUndoList(BlockStitchBuilder.ABlockStitch.StartingWith(_blockstitch).Build(), UndoAction.Remove)
+                                _blockstitch.Quarters = _newQuarters
                                 _blockstitch.ThreadId = oCurrentThread.ThreadId
                                 _blockstitch.ProjThread = Nothing
-                                For Each _qtr As BlockStitchQuarter In _blockstitch.Quarters
-                                    If _qtr.ThreadId = _projectThread.Thread.ThreadId Then
-                                        _qtr.ThreadId = oCurrentThread.ThreadId
-                                    End If
-                                Next
+                                AddToCurrentUndoList(BlockStitchBuilder.ABlockStitch.StartingWith(_blockstitch).Build(), UndoAction.Add)
                             End If
                         Next
                         For Each _knot As Knot In oProjectDesign.Knots
@@ -3025,7 +3032,15 @@ Public Class FrmStitchDesign
         If isFloodCancelled Then
             Return
         End If
-        Dim _cellColour As Color = FindColourFromCellPosition(pCellPosition)
+        Dim _cellColour As Color = pOldColour
+        Dim _blockStitch As BlockStitch = FindBlockstitch(pCellPosition)
+        Dim _blockstitchType As BlockStitchType = pBlockStitchType
+        If _blockStitch IsNot Nothing Then
+            _cellColour = _blockStitch.ProjThread.Thread.Colour
+            _blockstitchType = _blockStitch.StitchType
+        Else
+            _cellColour = Color.Transparent
+        End If
         If pCellPosition.X < 0 OrElse pCellPosition.Y < 0 _
             OrElse pCellPosition.X >= oProject.DesignWidth _
             OrElse pCellPosition.Y >= oProject.DesignHeight _
@@ -3035,7 +3050,7 @@ Public Class FrmStitchDesign
         If pNewThread Is Nothing Then
             RemoveExistingBlockStitch(pCellPosition)
         Else
-            AddBlockStitch(oProject, oProjectDesign, pCellPosition, pNewThread, pBlockStitchType)
+            AddBlockStitch(oProject, oProjectDesign, pCellPosition, pNewThread, _blockstitchType)
         End If
         iFloodFillCount += 1
         If iFloodFillCount > 500 Then
