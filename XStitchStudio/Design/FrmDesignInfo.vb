@@ -246,11 +246,12 @@ Public Class FrmDesignInfo
     Private Function NewBlockstitchRow(pStitch As BlockStitch) As DataGridViewRow
         Dim oRow As DataGridViewRow = DgvBlock.Rows(DgvBlock.Rows.Add())
         With pStitch
+            Dim _symbolId As Integer = If(.Strands = 1, .ProjThread.SingleThreadSymbolId, .ProjThread.DoubleThreadSymbolId)
             oRow.Cells(block_pos_x.Name).Value = .BlockPosition.X
             oRow.Cells(block_pos_y.Name).Value = .BlockPosition.Y
             oRow.Cells(block_thread_id.Name).Value = .ThreadId
             oRow.Cells(block_thread_no.Name).Value = .ProjThread.Thread.ThreadNo
-            oRow.Cells(block_symbol_id.Name).Value = .ProjThread.DoubleThreadSymbolId
+            oRow.Cells(block_symbol_id.Name).Value = If(_symbolId = -1, String.Empty, CStr(_symbolId))
             oRow.Cells(block_type.Name).Value = .StitchType.ToString()
             oRow.Cells(strands.Name).Value = .Strands
         End With
