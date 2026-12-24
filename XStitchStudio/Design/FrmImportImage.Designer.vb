@@ -75,6 +75,9 @@ Partial Class FrmImportImage
         Me.GroupBox2 = New System.Windows.Forms.GroupBox()
         Me.NudMaxThreads = New System.Windows.Forms.NumericUpDown()
         Me.Label3 = New System.Windows.Forms.Label()
+        Me.Label8 = New System.Windows.Forms.Label()
+        Me.RbDouble = New System.Windows.Forms.RadioButton()
+        Me.RbSingle = New System.Windows.Forms.RadioButton()
         Me.PnlForm.SuspendLayout()
         CType(Me.NudScaleFactor, System.ComponentModel.ISupportInitialize).BeginInit()
         CType(Me.NudFabricCount, System.ComponentModel.ISupportInitialize).BeginInit()
@@ -636,6 +639,9 @@ Partial Class FrmImportImage
         'GroupBox2
         '
         Me.GroupBox2.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
+        Me.GroupBox2.Controls.Add(Me.Label8)
+        Me.GroupBox2.Controls.Add(Me.RbDouble)
+        Me.GroupBox2.Controls.Add(Me.RbSingle)
         Me.GroupBox2.Controls.Add(Me.NudMaxThreads)
         Me.GroupBox2.Controls.Add(Me.Label3)
         Me.GroupBox2.Controls.Add(Me.ChkPaletteOnly)
@@ -643,7 +649,7 @@ Partial Class FrmImportImage
         Me.GroupBox2.Font = New System.Drawing.Font("Tahoma", 9.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.GroupBox2.Location = New System.Drawing.Point(116, 417)
         Me.GroupBox2.Name = "GroupBox2"
-        Me.GroupBox2.Size = New System.Drawing.Size(342, 72)
+        Me.GroupBox2.Size = New System.Drawing.Size(444, 72)
         Me.GroupBox2.TabIndex = 2
         Me.GroupBox2.TabStop = False
         Me.GroupBox2.Text = "Thread selection"
@@ -663,6 +669,45 @@ Partial Class FrmImportImage
         Me.Label3.Size = New System.Drawing.Size(163, 14)
         Me.Label3.TabIndex = 2
         Me.Label3.Text = "Maximum number of threads"
+        '
+        'Label8
+        '
+        Me.Label8.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.Label8.AutoSize = True
+        Me.Label8.Font = New System.Drawing.Font("Tahoma", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.Label8.Location = New System.Drawing.Point(364, 24)
+        Me.Label8.Name = "Label8"
+        Me.Label8.Size = New System.Drawing.Size(43, 13)
+        Me.Label8.TabIndex = 137
+        Me.Label8.Text = "strands"
+        '
+        'RbDouble
+        '
+        Me.RbDouble.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.RbDouble.AutoSize = True
+        Me.RbDouble.Checked = True
+        Me.RbDouble.Font = New System.Drawing.Font("Tahoma", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RbDouble.Location = New System.Drawing.Point(388, 40)
+        Me.RbDouble.Margin = New System.Windows.Forms.Padding(1)
+        Me.RbDouble.Name = "RbDouble"
+        Me.RbDouble.Size = New System.Drawing.Size(31, 17)
+        Me.RbDouble.TabIndex = 136
+        Me.RbDouble.TabStop = True
+        Me.RbDouble.Text = "2"
+        Me.RbDouble.UseVisualStyleBackColor = True
+        '
+        'RbSingle
+        '
+        Me.RbSingle.Anchor = CType((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.RbSingle.AutoSize = True
+        Me.RbSingle.Font = New System.Drawing.Font("Tahoma", 8.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
+        Me.RbSingle.Location = New System.Drawing.Point(355, 40)
+        Me.RbSingle.Margin = New System.Windows.Forms.Padding(1)
+        Me.RbSingle.Name = "RbSingle"
+        Me.RbSingle.Size = New System.Drawing.Size(31, 17)
+        Me.RbSingle.TabIndex = 135
+        Me.RbSingle.Text = "1"
+        Me.RbSingle.UseVisualStyleBackColor = True
         '
         'FrmImportImage
         '
@@ -759,4 +804,7 @@ Partial Class FrmImportImage
     Friend WithEvents NudMaxThreads As NumericUpDown
     Friend WithEvents Label3 As Label
     Friend WithEvents BtnClearPalette As Button
+    Friend WithEvents Label8 As Label
+    Friend WithEvents RbDouble As RadioButton
+    Friend WithEvents RbSingle As RadioButton
 End Class

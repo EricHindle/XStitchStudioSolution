@@ -769,6 +769,7 @@ Namespace Domain
                 pProjectThreadRow.project_id = .ProjectId
                 pProjectThreadRow.thread_id = .ThreadId
                 pProjectThreadRow.symbol_id = .DoubleThreadSymbolId
+                pProjectThreadRow.single_thread_symbol_id = .SingleThreadSymbolId
                 pProjectThreadRow.knot_count = 0
                 pProjectThreadRow.backstitch_count = 0
                 pProjectThreadRow.blockstitch_count = 0

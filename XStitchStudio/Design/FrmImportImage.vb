@@ -117,7 +117,7 @@ Public Class FrmImportImage
                     For Each x As Integer In Enumerable.Range(0, oTargetImage.Size.Width)
                         Dim _cellColor As Color = oTargetImage.GetPixel(x, y)
                         Dim _thread As Thread = GetNearestThread(_cellColor)
-                        Dim _blockstitch As BlockStitch = GenerateBlockstitchForThread(x, y, _thread, 2)
+                        Dim _blockstitch As BlockStitch = GenerateBlockstitchForThread(x, y, _thread, If(RbDouble.Checked, 2, 1))
                         AddBlockstitchToDesign(_blockstitch, oProjectDesign)
                         DrawImportBlockStitch(_blockstitch)
                     Next
@@ -142,7 +142,7 @@ Public Class FrmImportImage
                         For Each x As Integer In Enumerable.Range(0, oTargetImage.Size.Width)
                             Dim _cellColor As Color = oTargetImage.GetPixel(x, y)
                             Dim _thread As Thread = GetNearestThread(_cellColor)
-                            Dim _blockstitch As BlockStitch = GenerateBlockstitchForThread(x, y, _thread, 2)
+                            Dim _blockstitch As BlockStitch = GenerateBlockstitchForThread(x, y, _thread, If(RbDouble.Checked, 2, 1))
                             AddBlockstitchToDesign(_blockstitch, oProjectDesign)
                             DrawImportBlockStitch(_blockstitch)
                         Next
@@ -407,9 +407,13 @@ Public Class FrmImportImage
                 Dim _projectThread As ProjectThread = ProjectThreadBuilder.AProjectThread.StartingWithNothing _
                 .WithProjectId(pProjectId) _
                 .WithThreadId(_thread.ThreadId) _
-                .WithDoubleThreadSymbolId(_thread.SymbolId) _
                 .WithIsUsed(True) _
                 .Build
+                If RbDouble.Checked Then
+                    _projectThread.DoubleThreadSymbolId = _thread.SymbolId
+                Else
+                    _projectThread.SingleThreadSymbolId = _thread.SymbolId
+                End If
                 AddNewProjectThread(_projectThread)
             End If
         Next
