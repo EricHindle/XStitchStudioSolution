@@ -20,6 +20,15 @@ Public Class FrmText
     Private _selectedProject As Project
     Private _selectedThread As ProjectThread
     Private _textBlock As TextBlock
+    Private _strands As Integer
+    Public Property Strands() As Integer
+        Get
+            Return _strands
+        End Get
+        Set(ByVal value As Integer)
+            _strands = value
+        End Set
+    End Property
     Friend ReadOnly Property TextBlock() As TextBlock
         Get
             Return _textBlock
@@ -69,6 +78,9 @@ Public Class FrmText
         If _selectedThread Is Nothing Then
             LogUtil.Problem("No selected thread")
             Close()
+        End If
+        If _strands < 1 Then
+            _strands = 1
         End If
         InitialiseForm()
     End Sub
@@ -155,6 +167,7 @@ Public Class FrmText
                         .WithProjectId(_selectedProject.ProjectId) _
                         .WithStitchType(BlockStitchType.Full) _
                         .WithThreadId(_selectedThread.ThreadId) _
+                        .WithStrandCount(_strands) _
                         .Build
                     Dim oQuarters As New List(Of BlockStitchQuarter) From {
                     New BlockStitchQuarter(BlockQuarter.TopLeft, 2, _selectedThread.ThreadId),

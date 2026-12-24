@@ -987,13 +987,14 @@ Module ModDesign
             pForm.Show()
         End If
     End Sub
-    Public Function OpenTextForm(pForm As Form, pProject As Project) As TextBlock
+    Public Function OpenTextForm(pForm As Form, pProject As Project, pStrands As Integer) As TextBlock
         Dim _textBlock As TextBlock = Nothing
         If pProject.IsLoaded Then
             pForm.Hide()
             Using _textDialog As New FrmText
                 _textDialog.SelectedProject = pProject
                 _textDialog.SelectedThread = oCurrentThread
+                _textDialog.Strands = pStrands
                 _textDialog.ShowDialog()
                 _textBlock = _textDialog.TextBlock
             End Using

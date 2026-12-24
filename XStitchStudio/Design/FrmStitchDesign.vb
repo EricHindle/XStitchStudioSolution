@@ -2053,12 +2053,12 @@ Public Class FrmStitchDesign
         Dim _iWidth As Integer = oInProgressTerminus.X - oInProgressAnchor.X + 1
         Dim _iHeight As Integer = oInProgressTerminus.Y - oInProgressAnchor.Y + 1
         If _iWidth < 1 Then
-            oInProgressTerminus.X = oInProgressAnchor.X + 1
-            _iWidth = 1
+            oInProgressTerminus.X = oInProgressAnchor.X - 1
+            _iWidth = 0
         End If
         If _iHeight < 1 Then
-            oInProgressTerminus.Y = -oInProgressAnchor.Y + 1
-            _iHeight = 1
+            oInProgressTerminus.Y = oInProgressAnchor.Y - 1
+            _iHeight = 0
         End If
         Dim _pasteColumns As Integer = oCurrentMotif.Columns + 1
         Dim _pasteRows As Integer = oCurrentMotif.Rows + 1
@@ -2373,7 +2373,7 @@ Public Class FrmStitchDesign
         oCurrentStitchType = DesignAction.none
         StitchButtonSelected()
         SelectionMessage("Create text")
-        Dim oTextBlock As TextBlock = OpenTextForm(Me, oProject)
+        Dim oTextBlock As TextBlock = OpenTextForm(Me, oProject, If(RbDouble.Checked, 2, 1))
         If oTextBlock IsNot Nothing Then
             oCurrentSelectedBlockStitch = oTextBlock.Stitches
             oInProgressAnchor = New Point(0, 0)
