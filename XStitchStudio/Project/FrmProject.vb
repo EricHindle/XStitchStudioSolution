@@ -108,12 +108,13 @@ Public Class FrmProject
         oGrid1Pen.Dispose()
         oGrid5Pen.Dispose()
         oGrid10Pen.Dispose()
-        oCentrePen.Dispose()
+        If oCentrePen IsNot Nothing Then oCentrePen.Dispose()
         My.Settings.ProjectFormPos = SetFormPos(Me)
         My.Settings.Save()
         If Not isRestartRequired Then
             SaveData()
         End If
+        FrmStartUp.Close()
     End Sub
     Private Sub DgvProjects_SelectionChanged(sender As Object, e As EventArgs) Handles DgvProjects.SelectionChanged
         If Not isProjectLoading Then
@@ -582,8 +583,5 @@ Public Class FrmProject
         End If
     End Sub
 
-    Private Sub DonateToolStripMenuItem_Click(sender As Object, e As EventArgs) Handles DonateToolStripMenuItem.Click
-        Process.Start(My.Settings.DonationPage)
-    End Sub
 #End Region
 End Class

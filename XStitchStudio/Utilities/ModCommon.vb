@@ -17,16 +17,7 @@ Friend Module ModCommon
     Public Const ADD_CARD As String = "Add card to page"
 #End Region
 #Region "variables"
-    Public oDataFolderName As String
-    Public oDataArchiveFolderName As String
-    Public oDesignFolderName As String
-    Public oDesignArchiveFolderName As String
-    Public oMotifFolderName As String
-    Public oImageFolderName As String
-    Public oBackupFolderName As String
-    Public oBackupArchiveFolderName As String
-    Public oDailyArchivePath As String
-    Public oLogFolderName As String
+    Public oMainForm As FrmProject
     Public myCultureInfo As CultureInfo = CultureInfo.CurrentUICulture
     Public isUpgradedSettings As Boolean = False
     Public myStringFormatProvider As IFormatProvider = myCultureInfo.GetFormat(GetType(String))
@@ -50,12 +41,8 @@ Friend Module ModCommon
         End If
     End Sub
     Public Sub InitialiseLogging()
-        If String.IsNullOrEmpty(oLogFolderName) Then
-            oLogFolderName = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "XStitchStudioLogs")
-        End If
-        CreateFolder(oLogFolderName, True)
-        LogUtil.LogFolder = oLogFolderName
-        LogUtil.IsDebugOn = My.Settings.isDebugOn
+        LogUtil.LogFolder = oLogFolder
+        LogUtil.IsDebugOn = My.Settings.DebugOn
         LogUtil.StartLogging()
         LogUtil.LogInfo("Settings " & If(isUpgradedSettings, "", "not ") & "upgraded ", "InitialiseLogging")
     End Sub
@@ -113,7 +100,7 @@ Friend Module ModCommon
     End Function
     Public Sub KeyHandler(ByRef _form As Form, pFormType As FormType, ByRef e As System.Windows.Forms.KeyEventArgs)
         ' Handle key events for the form
-        Dim _designForm As FrmStitchDesign = Nothing
+        Dim _designForm As FrmStitchDesign
         '      Dim _projectForm As FrmProject = Nothing
         Select Case pFormType
             Case FormType.Design
@@ -168,19 +155,6 @@ Friend Module ModCommon
             Dim pProjectForm As FrmProject = CType(pForm, FrmProject)
             pProjectForm.LoadProjectSettings()
         End If
-    End Sub
-    Public Sub LoadPathSettings()
-        ' Load the application paths from settings
-        oDataFolderName = My.Settings.DataFilePath
-        oDataArchiveFolderName = Path.Combine(oDataFolderName, "Archive")
-        oDailyArchivePath = Path.Combine(oDataArchiveFolderName, "DailyDataHistory")
-        oDesignFolderName = My.Settings.DesignFilePath
-        oDesignArchiveFolderName = Path.Combine(oDesignFolderName, "Archive")
-        oMotifFolderName = Path.Combine(oDesignFolderName, "Motifs")
-        oImageFolderName = My.Settings.ImagePath
-        oBackupFolderName = My.Settings.BackupPath
-        oBackupArchiveFolderName = Path.Combine(oBackupFolderName, "Archive")
-        oLogFolderName = My.Settings.LogFolder
     End Sub
     Public Sub OpenBackupForm()
         Using _backup As New FrmBackup

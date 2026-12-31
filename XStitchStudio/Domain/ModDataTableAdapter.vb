@@ -101,13 +101,13 @@ Namespace Domain
         End Sub
         Private Sub UnpackDataFile(pStatus As ToolStripStatusLabel)
             LogUtil.ShowStatus("Unpacking Data File", pStatus, MethodBase.GetCurrentMethod.Name)
-            Dim oDataFileName As String = Path.Combine(oDataFolderName, DATA_FILE_NAME & DATA_ZIP_EXT)
+            Dim oDataFileName As String = Path.Combine(oDataFolderPath, DATA_FILE_NAME & DATA_ZIP_EXT)
             If My.Computer.FileSystem.FileExists(oDataFileName) = True Then
                 Try
                     Using _archiveFile As ZipArchive = ZipFile.OpenRead(oDataFileName)
                         For Each _entry As ZipArchiveEntry In _archiveFile.Entries
                             If _entry.Name.EndsWith(DATA_EXT) Then
-                                _entry.ExtractToFile(Path.Combine(oDataFolderName, _entry.Name), True)
+                                _entry.ExtractToFile(Path.Combine(oDataFolderPath, _entry.Name), True)
                             End If
                         Next
                     End Using
@@ -131,7 +131,7 @@ Namespace Domain
             Dim oXmlFileName As String
             Select Case otable
                 Case "Projects"
-                    oXmlFileName = Path.Combine(oDataFolderName, oProjectDataTable.TableName & DATA_EXT)
+                    oXmlFileName = Path.Combine(oDataFolderPath, oProjectDataTable.TableName & DATA_EXT)
                     If My.Computer.FileSystem.FileExists(oXmlFileName) Then
                         oProjectDataTable.Clear()
                         oProjectDataTable.ReadXml(oXmlFileName)
@@ -139,7 +139,7 @@ Namespace Domain
                         Throw New ApplicationException("Projects data file missing.")
                     End If
                 Case "Threads"
-                    oXmlFileName = Path.Combine(oDataFolderName, oThreadDataTable.TableName & DATA_EXT)
+                    oXmlFileName = Path.Combine(oDataFolderPath, oThreadDataTable.TableName & DATA_EXT)
                     If My.Computer.FileSystem.FileExists(oXmlFileName) Then
                         oThreadDataTable.Clear()
                         oThreadDataTable.ReadXml(oXmlFileName)
@@ -147,7 +147,7 @@ Namespace Domain
                         Throw New ApplicationException("Threads data file missing.")
                     End If
                 Case "ProjectThreadCards"
-                    oXmlFileName = Path.Combine(oDataFolderName, oProjectThreadCardDataTable.TableName & DATA_EXT)
+                    oXmlFileName = Path.Combine(oDataFolderPath, oProjectThreadCardDataTable.TableName & DATA_EXT)
                     If My.Computer.FileSystem.FileExists(oXmlFileName) Then
                         oProjectThreadCardDataTable.Clear()
                         oProjectThreadCardDataTable.ReadXml(oXmlFileName)
@@ -155,7 +155,7 @@ Namespace Domain
                         Throw New ApplicationException("Project Bead Card data file missing.")
                     End If
                 Case "ProjectThreads"
-                    oXmlFileName = Path.Combine(oDataFolderName, oProjectThreadDataTable.TableName & DATA_EXT)
+                    oXmlFileName = Path.Combine(oDataFolderPath, oProjectThreadDataTable.TableName & DATA_EXT)
                     If My.Computer.FileSystem.FileExists(oXmlFileName) Then
                         oProjectThreadDataTable.Clear()
                         oProjectThreadDataTable.ReadXml(oXmlFileName)
@@ -163,7 +163,7 @@ Namespace Domain
                         Throw New ApplicationException("Project Bead data file missing.")
                     End If
                 Case "ProjectCardThread"
-                    oXmlFileName = Path.Combine(oDataFolderName, oProjectCardThreadDataTable.TableName & DATA_EXT)
+                    oXmlFileName = Path.Combine(oDataFolderPath, oProjectCardThreadDataTable.TableName & DATA_EXT)
                     If My.Computer.FileSystem.FileExists(oXmlFileName) Then
                         oProjectCardThreadDataTable.Clear()
                         oProjectCardThreadDataTable.ReadXml(oXmlFileName)
@@ -171,7 +171,7 @@ Namespace Domain
                         Throw New ApplicationException("Project Card Bead data file missing.")
                     End If
                 Case "Symbols"
-                    oXmlFileName = Path.Combine(oDataFolderName, oSymbolsDataTable.TableName & DATA_EXT)
+                    oXmlFileName = Path.Combine(oDataFolderPath, oSymbolsDataTable.TableName & DATA_EXT)
                     If My.Computer.FileSystem.FileExists(oXmlFileName) Then
                         oSymbolsDataTable.Clear()
                         oSymbolsDataTable.ReadXml(oXmlFileName)
@@ -179,7 +179,7 @@ Namespace Domain
                         Throw New ApplicationException("Symbols data file missing.")
                     End If
                 Case "Settings"
-                    oXmlFileName = Path.Combine(oDataFolderName, oSettingsDataTable.TableName & DATA_EXT)
+                    oXmlFileName = Path.Combine(oDataFolderPath, oSettingsDataTable.TableName & DATA_EXT)
                     If My.Computer.FileSystem.FileExists(oXmlFileName) Then
                         oSettingsDataTable.Clear()
                         oSettingsDataTable.ReadXml(oXmlFileName)
@@ -187,7 +187,7 @@ Namespace Domain
                         Throw New ApplicationException("Settings data file missing.")
                     End If
                 Case "ProjectWorkTimes"
-                    oXmlFileName = Path.Combine(oDataFolderName, oProjectWorkTimesDataTable.TableName & DATA_EXT)
+                    oXmlFileName = Path.Combine(oDataFolderPath, oProjectWorkTimesDataTable.TableName & DATA_EXT)
                     If My.Computer.FileSystem.FileExists(oXmlFileName) Then
                         oProjectWorkTimesDataTable.Clear()
                         oProjectWorkTimesDataTable.ReadXml(oXmlFileName)
@@ -195,7 +195,7 @@ Namespace Domain
                         Throw New ApplicationException("Project Work Times data file missing.")
                     End If
                 Case "Palettes"
-                    oXmlFileName = Path.Combine(oDataFolderName, oPalettesDataTable.TableName & DATA_EXT)
+                    oXmlFileName = Path.Combine(oDataFolderPath, oPalettesDataTable.TableName & DATA_EXT)
                     If My.Computer.FileSystem.FileExists(oXmlFileName) Then
                         oPalettesDataTable.Clear()
                         oPalettesDataTable.ReadXml(oXmlFileName)
@@ -203,7 +203,7 @@ Namespace Domain
                         Throw New ApplicationException("Palettes file missing.")
                     End If
                 Case "PaletteThreads"
-                    oXmlFileName = Path.Combine(oDataFolderName, oPaletteThreadsDataTable.TableName & DATA_EXT)
+                    oXmlFileName = Path.Combine(oDataFolderPath, oPaletteThreadsDataTable.TableName & DATA_EXT)
                     If My.Computer.FileSystem.FileExists(oXmlFileName) Then
                         oPaletteThreadsDataTable.Clear()
                         oPaletteThreadsDataTable.ReadXml(oXmlFileName)
@@ -211,7 +211,7 @@ Namespace Domain
                         Throw New ApplicationException("Palette Threads data file missing.")
                     End If
                 Case "Beads"
-                    oXmlFileName = Path.Combine(oDataFolderName, oBeadDataTable.TableName & DATA_EXT)
+                    oXmlFileName = Path.Combine(oDataFolderPath, oBeadDataTable.TableName & DATA_EXT)
                     If My.Computer.FileSystem.FileExists(oXmlFileName) Then
                         oBeadDataTable.Clear()
                         oBeadDataTable.ReadXml(oXmlFileName)
@@ -219,7 +219,7 @@ Namespace Domain
                         Throw New ApplicationException("Bead data file missing.")
                     End If
                 Case "ProjectBeads"
-                    oXmlFileName = Path.Combine(oDataFolderName, oProjectBeadDataTable.TableName & DATA_EXT)
+                    oXmlFileName = Path.Combine(oDataFolderPath, oProjectBeadDataTable.TableName & DATA_EXT)
                     If My.Computer.FileSystem.FileExists(oXmlFileName) Then
                         oProjectBeadDataTable.Clear()
                         oProjectBeadDataTable.ReadXml(oXmlFileName)
@@ -227,7 +227,7 @@ Namespace Domain
                         Throw New ApplicationException("Project Bead data file missing.")
                     End If
                 Case "Brands"
-                    oXmlFileName = Path.Combine(oDataFolderName, oBrandDataTable.TableName & DATA_EXT)
+                    oXmlFileName = Path.Combine(oDataFolderPath, oBrandDataTable.TableName & DATA_EXT)
                     If My.Computer.FileSystem.FileExists(oXmlFileName) Then
                         oBrandDataTable.Clear()
                         oBrandDataTable.ReadXml(oXmlFileName)
@@ -242,7 +242,7 @@ Namespace Domain
 #Region "Save"
         Public Sub SaveDataTables()
             FillTableListFromTableEnum()
-            Dim _fullZipFileName As String = Path.Combine(oDataFolderName, DATA_FILE_NAME & DATA_ZIP_EXT)
+            Dim _fullZipFileName As String = Path.Combine(oDataFolderPath, DATA_FILE_NAME & DATA_ZIP_EXT)
             ' Create new zip file
             Try
                 RemoveFile(_fullZipFileName)
@@ -326,7 +326,7 @@ Namespace Domain
             LogUtil.Debug("Writing XML file", MethodBase.GetCurrentMethod.Name)
             Dim sTableFile As String
             Try
-                sTableFile = Path.Combine(oDataFolderName, sTableName & DATA_EXT)
+                sTableFile = Path.Combine(oDataFolderPath, sTableName & DATA_EXT)
                 pDataTable.WriteXml(sTableFile, XmlWriteMode.WriteSchema)
             Catch ex As Exception When (TypeOf ex Is ArgumentException _
                                  OrElse TypeOf ex Is InvalidOperationException)

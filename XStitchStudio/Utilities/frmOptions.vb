@@ -99,10 +99,10 @@ Public NotInheritable Class FrmOptions
     Private Sub SaveOptions()
         My.Settings.ApplicationPath = TxtAppPath.Text
         My.Settings.BackupAddDate = ChkBackupAddDate.Checked
-        My.Settings.BackupPath = TxtBackupPath.Text
+        My.Settings.BackupFolderPath = TxtBackupPath.Text
         My.Settings.CentrelineColour = PicCentreLineColour.BackColor
         My.Settings.CentrelineWidth = NudCentreLineWidth.Value
-        My.Settings.DataFilePath = TxtDataPath.Text
+        My.Settings.DataPath = TxtDataPath.Text
         My.Settings.DebugOn = ChkDebugOn.Checked
         My.Settings.DefaultFabricCount = NudFabricCount.Value
         My.Settings.DesignFilePath = TxtDesignFilePath.Text
@@ -116,7 +116,7 @@ Public NotInheritable Class FrmOptions
         My.Settings.Grid5Thickness = NudGrid5Thickness.Value
         My.Settings.ImagePath = TxtImagePath.Text
         My.Settings.IsCentreOn = ChkCentreOn.Checked
-        My.Settings.LogFolder = TxtLogFilePath.Text
+        My.Settings.LogPath = TxtLogFilePath.Text
         My.Settings.LogZoomOn = ChkLogZoom.Checked
         My.Settings.LogZoomValue = NudZoomValue.Value
         My.Settings.SelectionBorderColour = PicSelectionBorderColour.BackColor
@@ -166,11 +166,11 @@ Public NotInheritable Class FrmOptions
         SetLineColour(PicGrid1Colour, CbGrid1Colour, My.Settings.Grid1Colour)
         SetLineColour(PicGrid5Colour, CbGrid5Colour, My.Settings.Grid5Colour)
         TxtAppPath.Text = My.Settings.ApplicationPath
-        TxtBackupPath.Text = My.Settings.BackupPath
-        TxtDataPath.Text = My.Settings.DataFilePath
+        TxtBackupPath.Text = My.Settings.BackupFolderPath
+        TxtDataPath.Text = My.Settings.DataPath
         TxtDesignFilePath.Text = My.Settings.DesignFilePath
         TxtImagePath.Text = My.Settings.ImagePath
-        TxtLogFilePath.Text = My.Settings.LogFolder
+        TxtLogFilePath.Text = My.Settings.LogPath
         CbDesignStitchDisplay.SelectedIndex = My.Settings.DesignStitchDisplay
         CbPaletteStitchDisplay.SelectedIndex = My.Settings.PaletteStitchDisplay
     End Sub

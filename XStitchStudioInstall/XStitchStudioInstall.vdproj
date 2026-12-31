@@ -1051,7 +1051,7 @@
         "Name" = "8:Microsoft Visual Studio"
         "ProductName" = "8:XStitch Studio"
         "ProductCode" = "8:{ED9E86CF-615F-4DA2-B6EF-83E3A035519E}"
-        "PackageCode" = "8:{B3D9FE2B-AD11-4E1D-B8A2-DFA8E307CBAD}"
+        "PackageCode" = "8:{FEA0DFEC-4CE6-40E4-9D58-DE8F1856DBD1}"
         "UpgradeCode" = "8:{CB905F24-9995-4063-9549-E2529BE921C0}"
         "AspNetVersion" = "8:2.0.50727.0"
         "RestartWWWService" = "11:FALSE"

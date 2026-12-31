@@ -54,7 +54,7 @@ Public Class FrmBackup
         SaveFormLayout()
     End Sub
     Friend Sub ApplySettings()
-        TxtBackupPath.Text = My.Settings.BackupPath
+        TxtBackupPath.Text = My.Settings.BackupFolderPath
         chkAddDate.Checked = My.Settings.BackupAddDate
     End Sub
     Private Sub TreeView_AfterCheck(sender As Object, e As TreeViewEventArgs) Handles TvDatatables.AfterCheck, TvDesigns.AfterCheck, TvImages.AfterCheck
@@ -108,7 +108,7 @@ Public Class FrmBackup
         ClearAll()
     End Sub
     Private Sub BtnSavePath_Click(sender As Object, e As EventArgs) Handles BtnSavePath.Click
-        My.Settings.BackupPath = TxtBackupPath.Text
+        My.Settings.BackupFolderPath = TxtBackupPath.Text
         My.Settings.Save()
     End Sub
     Private Sub BtnSelectPath_Click(sender As Object, e As EventArgs) Handles BtnSelectPath.Click
@@ -217,7 +217,7 @@ Public Class FrmBackup
     Public Sub FillTableTree()
         TvDatatables.Nodes.Clear()
         Dim _dataNode As TreeNode = TvDatatables.Nodes.Add("Tables")
-        Dim _filepath As String = My.Settings.DataFilePath
+        Dim _filepath As String = My.Settings.DataPath
         Dim fileList As IReadOnlyCollection(Of String) = My.Computer.FileSystem.GetFiles(_filepath, FileIO.SearchOption.SearchTopLevelOnly)
         For Each _filename As String In fileList
             Dim _fname As String = Path.GetFileName(_filename)

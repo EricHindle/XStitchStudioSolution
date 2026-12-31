@@ -92,7 +92,7 @@ Namespace My
         
         <Global.System.Configuration.UserScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("C:\ProgramData\hindleware\XStitchStudio\Designs")>  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
         Public Property DesignFilePath() As String
             Get
                 Return CType(Me("DesignFilePath"),String)
@@ -164,13 +164,13 @@ Namespace My
         
         <Global.System.Configuration.UserScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("C:\ProgramData\hindleware\XStitchStudio\Logs")>  _
-        Public Property LogFolder() As String
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property LogPath() As String
             Get
-                Return CType(Me("LogFolder"),String)
+                Return CType(Me("LogPath"),String)
             End Get
             Set
-                Me("LogFolder") = value
+                Me("LogPath") = value
             End Set
         End Property
         
@@ -236,13 +236,13 @@ Namespace My
         
         <Global.System.Configuration.UserScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("C:\ProgramData\hindleware\XStitchStudio\Backup")>  _
-        Public Property BackupPath() As String
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property BackupFolderPath() As String
             Get
-                Return CType(Me("BackupPath"),String)
+                Return CType(Me("BackupFolderPath"),String)
             End Get
             Set
-                Me("BackupPath") = value
+                Me("BackupFolderPath") = value
             End Set
         End Property
         
@@ -1004,13 +1004,13 @@ Namespace My
         
         <Global.System.Configuration.UserScopedSettingAttribute(),  _
          Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
-         Global.System.Configuration.DefaultSettingValueAttribute("%applicationpath%\Data")>  _
-        Public Property DataFilePath() As String
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property DataPath() As String
             Get
-                Return CType(Me("DataFilePath"),String)
+                Return CType(Me("DataPath"),String)
             End Get
             Set
-                Me("DataFilePath") = value
+                Me("DataPath") = value
             End Set
         End Property
         
@@ -1575,6 +1575,18 @@ Namespace My
             End Get
             Set
                 Me("DonationPage") = value
+            End Set
+        End Property
+        
+        <Global.System.Configuration.UserScopedSettingAttribute(),  _
+         Global.System.Diagnostics.DebuggerNonUserCodeAttribute(),  _
+         Global.System.Configuration.DefaultSettingValueAttribute("")>  _
+        Public Property ZipTempFolder() As String
+            Get
+                Return CType(Me("ZipTempFolder"),String)
+            End Get
+            Set
+                Me("ZipTempFolder") = value
             End Set
         End Property
     End Class

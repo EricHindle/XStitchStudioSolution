@@ -12,11 +12,35 @@ Imports HindlewareLib.Logging
 Imports XStitchStudio.Domain.Objects
 
 Module ModFileHandling
+#Region "enum"
     Public Enum AddDateTime
         AddNone
         AddDate
         AddDateAndTime
     End Enum
+#End Region
+
+#Region "variables"
+    Public oApplicationFolder As String
+    Public oApplicationInstallationDataFolder As String
+    Public oInstallationDesignPath As String
+    Public oInstallationMotifPath As String
+    Public oApplicationDataFolder As String
+    Public oDatabaseFolder As DirectoryInfo
+    Public oBaseDataPath As String
+    Public oLogFolder As String
+    Public oDataFolderPath As String
+    Public oBackupFolderPath As String
+    Public oZipFolderPath As String
+    Public oDataArchiveFolderName As String
+    Public oDailyArchivePath As String
+    Public oDesignFolderName As String
+    Public oDesignArchiveFolderName As String
+    Public oMotifFolderName As String
+    Public oImageFolderName As String
+#End Region
+#Region "constants"
+
     Public Const DESIGN_ARC_EXT As String = ".hsa"
     Public Const DESIGN_ZIP_EXT As String = ".hsz"
     Public Const DESIGN_EXT As String = ".hsd"
@@ -38,28 +62,27 @@ Module ModFileHandling
     Public Const PROJECT_THREADS_HDR As String = "Project Threads:"
     Public Const PROJECT_BEADS_HDR As String = "Project Beads:"
     Private Const PROJECT_FILE_EXCEPTION As String = "Exception reading project file"
-    Public Sub CheckAppPaths()
-        LogUtil.LogInfo("Checking folders", MethodBase.GetCurrentMethod.Name)
-        Try
-            CreateFolder(oDataFolderName, True)
-            CreateFolder(oDesignFolderName, True)
-            CreateFolder(oDesignArchiveFolderName, True)
-            CreateFolder(oMotifFolderName, True)
-            CreateFolder(oImageFolderName, True)
-            CreateFolder(oBackupFolderName, True)
-            CreateFolder(oBackupArchiveFolderName, True)
-            CreateFolder(oDataArchiveFolderName, True)
-            CreateFolder(oDailyArchivePath, True)
-        Catch ex As ApplicationException
-            Throw ex
-        End Try
+#End Region
+#Region "subroutines"
+    Public Sub CreateMissingFolders()
+        CreateFolder(oLogFolder)
+        CreateFolder(oDataFolderPath)
+        CreateFolder(oBackupFolderPath)
+        CreateFolder(oZipFolderPath)
+        CreateFolder(oDataArchiveFolderName)
+        CreateFolder(oDailyArchivePath)
+        CreateFolder(oDesignFolderName, True)
+        CreateFolder(oDesignArchiveFolderName, True)
+        CreateFolder(oMotifFolderName, True)
+        CreateFolder(oImageFolderName, True)
     End Sub
+
     Public Sub RunHousekeeping()
         ShowMessage("Running Housekeeping", MethodBase.GetCurrentMethod.Name)
         Dim retentionPeriod As Integer = My.Settings.FileRetentionPeriod
         If My.Settings.isHousekeepLogs Then
             LogUtil.Info("Tidying log files", MethodBase.GetCurrentMethod.Name)
-            TidyFiles(oLogFolderName, "*.log")
+            TidyFiles(oLogFolder, "*.log")
         End If
         If My.Settings.isHousekeepDesigns Then
             LogUtil.Info("Tidying Design files", MethodBase.GetCurrentMethod.Name)
@@ -116,6 +139,9 @@ Module ModFileHandling
         Else
             LogUtil.Problem("Folder " & sFolder & " does NOT exist. Housekeeping Failed.", MethodBase.GetCurrentMethod.Name)
         End If
+    End Sub
+    Public Sub CreateFolder(pFoldername As String)
+        CreateFolder(pFoldername, True)
     End Sub
     Public Sub CreateFolder(pFoldername As String, pAllowLogging As Boolean)
         If Not My.Computer.FileSystem.DirectoryExists(pFoldername) Then
@@ -435,10 +461,12 @@ Module ModFileHandling
     End Sub
     Public Sub CopyArchiveToDailyFolder()
         LogUtil.LogInfo("Copying archive to daily folder", MethodBase.GetCurrentMethod.Name)
-        ArchiveExistingFile(DATA_FILE_NAME, oDataFolderName, DATA_ZIP_EXT, oDailyArchivePath, DATA_ZIP_EXT, AddDateTime.AddDateAndTime)
+        ArchiveExistingFile(DATA_FILE_NAME, oDataFolderPath, DATA_ZIP_EXT, oDailyArchivePath, DATA_ZIP_EXT, AddDateTime.AddDateAndTime)
     End Sub
     Public Sub CopyArchiveToArchiveFolder()
         LogUtil.LogInfo("Copying archive to archive folder", MethodBase.GetCurrentMethod.Name)
-        ArchiveExistingFile(DATA_FILE_NAME, oDataFolderName, DATA_ZIP_EXT, oDataArchiveFolderName, DATA_ZIP_EXT, AddDateTime.AddDate)
+        ArchiveExistingFile(DATA_FILE_NAME, oDataFolderPath, DATA_ZIP_EXT, oDataArchiveFolderName, DATA_ZIP_EXT, AddDateTime.AddDate)
     End Sub
+#End Region
+
 End Module

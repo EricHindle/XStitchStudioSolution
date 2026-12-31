@@ -71,10 +71,11 @@ Partial Class FrmThreadSymbols
         Me.FlpSymbols.Anchor = CType((((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
             Or System.Windows.Forms.AnchorStyles.Left) _
             Or System.Windows.Forms.AnchorStyles.Right), System.Windows.Forms.AnchorStyles)
+        Me.FlpSymbols.AutoScroll = True
         Me.FlpSymbols.BorderStyle = System.Windows.Forms.BorderStyle.Fixed3D
         Me.FlpSymbols.Location = New System.Drawing.Point(466, 12)
         Me.FlpSymbols.Name = "FlpSymbols"
-        Me.FlpSymbols.Size = New System.Drawing.Size(451, 516)
+        Me.FlpSymbols.Size = New System.Drawing.Size(451, 500)
         Me.FlpSymbols.TabIndex = 161
         '
         'BtnAuto
@@ -88,9 +89,9 @@ Partial Class FrmThreadSymbols
         Me.BtnAuto.Location = New System.Drawing.Point(12, 554)
         Me.BtnAuto.Margin = New System.Windows.Forms.Padding(4)
         Me.BtnAuto.Name = "BtnAuto"
-        Me.BtnAuto.Size = New System.Drawing.Size(102, 37)
+        Me.BtnAuto.Size = New System.Drawing.Size(123, 45)
         Me.BtnAuto.TabIndex = 160
-        Me.BtnAuto.Text = "Auto Allocate"
+        Me.BtnAuto.Text = "Auto Allocate Missing Symbols"
         Me.BtnAuto.UseVisualStyleBackColor = False
         '
         'BtnUpdate
@@ -299,10 +300,10 @@ Partial Class FrmThreadSymbols
         Me.BtnClearSymbol.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.BtnClearSymbol.Font = New System.Drawing.Font("Tahoma", 10.0!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.BtnClearSymbol.ForeColor = System.Drawing.Color.WhiteSmoke
-        Me.BtnClearSymbol.Location = New System.Drawing.Point(143, 554)
+        Me.BtnClearSymbol.Location = New System.Drawing.Point(168, 554)
         Me.BtnClearSymbol.Margin = New System.Windows.Forms.Padding(4)
         Me.BtnClearSymbol.Name = "BtnClearSymbol"
-        Me.BtnClearSymbol.Size = New System.Drawing.Size(102, 37)
+        Me.BtnClearSymbol.Size = New System.Drawing.Size(102, 45)
         Me.BtnClearSymbol.TabIndex = 164
         Me.BtnClearSymbol.Text = "Clear Symbol"
         Me.BtnClearSymbol.UseVisualStyleBackColor = False
@@ -365,6 +366,7 @@ Partial Class FrmThreadSymbols
         '
         'GrpSelectedColour
         '
+        Me.GrpSelectedColour.Anchor = CType((System.Windows.Forms.AnchorStyles.Bottom Or System.Windows.Forms.AnchorStyles.Left), System.Windows.Forms.AnchorStyles)
         Me.GrpSelectedColour.Controls.Add(Me.PicDouble)
         Me.GrpSelectedColour.Controls.Add(Me.LblColourName)
         Me.GrpSelectedColour.Controls.Add(Me.PicSingle)

@@ -12,7 +12,7 @@
       <Value Profile="(Default)" />
     </Setting>
     <Setting Name="DesignFilePath" Type="System.String" Scope="User">
-      <Value Profile="(Default)">C:\ProgramData\hindleware\XStitchStudio\Designs</Value>
+      <Value Profile="(Default)" />
     </Setting>
     <Setting Name="DesignStitchDisplay" Type="System.String" Scope="User">
       <Value Profile="(Default)">4</Value>
@@ -29,8 +29,8 @@
     <Setting Name="DebugOn" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">False</Value>
     </Setting>
-    <Setting Name="LogFolder" Type="System.String" Scope="User">
-      <Value Profile="(Default)">C:\ProgramData\hindleware\XStitchStudio\Logs</Value>
+    <Setting Name="LogPath" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
     </Setting>
     <Setting Name="isGridOn" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
@@ -47,8 +47,8 @@
     <Setting Name="BackupFormPos" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
-    <Setting Name="BackupPath" Type="System.String" Scope="User">
-      <Value Profile="(Default)">C:\ProgramData\hindleware\XStitchStudio\Backup</Value>
+    <Setting Name="BackupFolderPath" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
     </Setting>
     <Setting Name="BackupAddDate" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
@@ -239,8 +239,8 @@
     <Setting Name="isCentreMarksOn" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
     </Setting>
-    <Setting Name="DataFilePath" Type="System.String" Scope="User">
-      <Value Profile="(Default)">%applicationpath%\Data</Value>
+    <Setting Name="DataPath" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
     </Setting>
     <Setting Name="isHousekeepData" Type="System.Boolean" Scope="User">
       <Value Profile="(Default)">True</Value>
@@ -382,6 +382,9 @@
     </Setting>
     <Setting Name="DonationPage" Type="System.String" Scope="User">
       <Value Profile="(Default)">https://xstitch-studio.co.uk/donate.html</Value>
+    </Setting>
+    <Setting Name="ZipTempFolder" Type="System.String" Scope="User">
+      <Value Profile="(Default)" />
     </Setting>
   </Settings>
 </SettingsFile>

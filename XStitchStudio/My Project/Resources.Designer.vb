@@ -461,6 +461,33 @@ Namespace My.Resources
         End Property
         
         '''<summary>
+        '''  Looks up a localized string similar to Installation-DoNotRemove.txt.
+        '''</summary>
+        Friend ReadOnly Property INSTALLATION_COMPLETE_FILE_NAME() As String
+            Get
+                Return ResourceManager.GetString("INSTALLATION_COMPLETE_FILE_NAME", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized string similar to XStitchStudioData.zip.
+        '''</summary>
+        Friend ReadOnly Property INSTALLATION_DATA_FILE() As String
+            Get
+                Return ResourceManager.GetString("INSTALLATION_DATA_FILE", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized string similar to XStitchStudioData.
+        '''</summary>
+        Friend ReadOnly Property INSTALLATION_DATA_FOLDER() As String
+            Get
+                Return ResourceManager.GetString("INSTALLATION_DATA_FOLDER", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
         '''  Looks up a localized resource of type System.Drawing.Bitmap.
         '''</summary>
         Friend ReadOnly Property knot() As System.Drawing.Bitmap

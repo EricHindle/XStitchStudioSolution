@@ -113,7 +113,6 @@ Partial Class FrmProject
         Me.MnuGlobalSettings = New System.Windows.Forms.ToolStripMenuItem()
         Me.MnuHousekeeping = New System.Windows.Forms.ToolStripMenuItem()
         Me.MnuProjectInfo = New System.Windows.Forms.ToolStripMenuItem()
-        Me.DonateToolStripMenuItem = New System.Windows.Forms.ToolStripMenuItem()
         Me.PnlButtons = New System.Windows.Forms.Panel()
         Me.LblInstruction = New System.Windows.Forms.Label()
         Me.PnlInstruction = New System.Windows.Forms.Panel()
@@ -656,7 +655,7 @@ Partial Class FrmProject
         'MenuStrip1
         '
         Me.MenuStrip1.AutoSize = False
-        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MnuButton, Me.ToolStripMenuItem1, Me.ToolStripMenuItem4, Me.ToolStripMenuItem10, Me.ToolStripMenuItem13, Me.MnuImportImage, Me.SettingsToolStripMenuItem, Me.DonateToolStripMenuItem})
+        Me.MenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.MnuButton, Me.ToolStripMenuItem1, Me.ToolStripMenuItem4, Me.ToolStripMenuItem10, Me.ToolStripMenuItem13, Me.MnuImportImage, Me.SettingsToolStripMenuItem})
         Me.MenuStrip1.Location = New System.Drawing.Point(0, 0)
         Me.MenuStrip1.Name = "MenuStrip1"
         Me.MenuStrip1.Size = New System.Drawing.Size(695, 28)
@@ -920,12 +919,6 @@ Partial Class FrmProject
         Me.MnuProjectInfo.Size = New System.Drawing.Size(193, 22)
         Me.MnuProjectInfo.Text = "Project Information"
         '
-        'DonateToolStripMenuItem
-        '
-        Me.DonateToolStripMenuItem.Name = "DonateToolStripMenuItem"
-        Me.DonateToolStripMenuItem.Size = New System.Drawing.Size(57, 24)
-        Me.DonateToolStripMenuItem.Text = "Donate"
-        '
         'PnlButtons
         '
         Me.PnlButtons.Anchor = CType(((System.Windows.Forms.AnchorStyles.Top Or System.Windows.Forms.AnchorStyles.Bottom) _
@@ -1091,5 +1084,4 @@ Partial Class FrmProject
     Friend WithEvents OpenDesignFromArchiveToolStripMenuItem As ToolStripMenuItem
     Friend WithEvents MnuHousekeeping As ToolStripMenuItem
     Friend WithEvents MnuProjectInfo As ToolStripMenuItem
-    Friend WithEvents DonateToolStripMenuItem As ToolStripMenuItem
 End Class

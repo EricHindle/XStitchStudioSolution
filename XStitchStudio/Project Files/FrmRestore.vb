@@ -46,7 +46,7 @@ Public Class FrmRestore
     Private Sub FrmRestore_Load(sender As Object, e As EventArgs) Handles MyBase.Load
         LogUtil.Info("Restore form loading", MyBase.Name)
         RestoreFormLayout
-        TxtBackupPath.Text = My.Settings.BackupPath
+        TxtBackupPath.Text = My.Settings.BackupFolderPath
         _isRestartRequired = False
         _isReloadDataRequired = False
         isCheckInProgress = False
@@ -143,7 +143,7 @@ Public Class FrmRestore
     Private Sub SetTargetPaths()
         AddProgress("Checking folders")
         Try
-            CreateFolder(oDataFolderName, True)
+            CreateFolder(oDataFolderPath, True)
             CreateFolder(oDesignFolderName, True)
             CreateFolder(oImageFolderName, True)
             CreateFolder(oMotifFolderName, True)
@@ -267,7 +267,7 @@ Public Class FrmRestore
             For Each oDateNode As TreeNode In TvDataSets.Nodes(0).Nodes
                 For Each oNode As TreeNode In oDateNode.Nodes
                     If oNode.Checked Then
-                        RestoreFile(oNode, TABLE_TAG, oDataFolderName)
+                        RestoreFile(oNode, TABLE_TAG, oDataFolderPath)
                     End If
                 Next
             Next
